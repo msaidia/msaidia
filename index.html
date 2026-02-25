@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClaimsCare Demo - Assurance Claims</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="authScreen" class="screen active">
+    <main class="auth-card">
+      <h1>ClaimsCare Demo</h1>
+      <p class="subtitle">Plateforme assurance dédiée à l'équipe Claims</p>
+      <form id="loginForm" class="auth-form">
+        <label>
+          Email professionnel
+          <input type="email" id="email" placeholder="prenom.nom@assurance.com" required />
+        </label>
+        <label>
+          Mot de passe
+          <input type="password" id="password" placeholder="••••••••" required minlength="6" />
+        </label>
+        <label class="remember-row">
+          <input type="checkbox" id="remember" />
+          Se souvenir de moi
+        </label>
+        <button type="submit">Se connecter</button>
+      </form>
+      <p class="hint">Démo PFE : utilisez n'importe quel email + mot de passe (≥ 6 caractères).</p>
+    </main>
+  </div>
+
+  <div id="appScreen" class="screen">
+    <header class="topbar">
+      <div>
+        <h2>Dashboard Claims</h2>
+        <p>Suivi opérationnel & reporting intelligent</p>
+      </div>
+      <button id="logoutBtn" class="ghost">Déconnexion</button>
+    </header>
+
+    <nav class="tabs" aria-label="Navigation principale">
+      <button class="tab active" data-tab="dashboard">Statistiques</button>
+      <button class="tab" data-tab="batch">Batch Processing</button>
+      <button class="tab" data-tab="tickets">Demandes Reporting</button>
+      <button class="tab" data-tab="knowledge">Base Médicaments</button>
+      <button class="tab" data-tab="smart">Reporting Intelligent</button>
+    </nav>
+
+    <main class="content">
+      <section id="dashboard" class="tab-panel active">
+        <div class="kpi-grid">
+          <article class="kpi">
+            <h3>Dossiers traités</h3>
+            <p>1 248</p>
+            <small>+7.4% vs semaine dernière</small>
+          </article>
+          <article class="kpi">
+            <h3>Taux de conformité</h3>
+            <p>96.8%</p>
+            <small>Objectif: 95%</small>
+          </article>
+          <article class="kpi">
+            <h3>Délai moyen</h3>
+            <p>18 h</p>
+            <small>-2h grâce à l'automatisation</small>
+          </article>
+          <article class="kpi">
+            <h3>Notes qualité</h3>
+            <p>4.6/5</p>
+            <small>Évaluations internes QA</small>
+          </article>
+        </div>
+      </section>
+
+      <section id="batch" class="tab-panel">
+        <h3>Batch Processing</h3>
+        <p>Suivi des jobs quotidiens de génération de rapports.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Nom du batch</th>
+              <th>Fréquence</th>
+              <th>Dernière exécution</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="batchRows"></tbody>
+        </table>
+      </section>
+
+      <section id="tickets" class="tab-panel">
+        <h3>Outil de ticketing - Demande de reporting</h3>
+        <form id="ticketForm" class="ticket-form">
+          <input id="ticketTitle" placeholder="Titre de la demande" required />
+          <select id="ticketPriority" required>
+            <option value="">Priorité</option>
+            <option>Haute</option>
+            <option>Moyenne</option>
+            <option>Basse</option>
+          </select>
+          <textarea id="ticketDesc" placeholder="Décrivez le besoin métier" rows="4" required></textarea>
+          <button type="submit">Créer la demande</button>
+        </form>
+        <ul id="ticketList" class="ticket-list"></ul>
+      </section>
+
+      <section id="knowledge" class="tab-panel">
+        <h3>Base de connaissance - Médicaments</h3>
+        <input id="drugSearch" placeholder="Rechercher un médicament..." />
+        <div id="drugCards" class="drug-grid"></div>
+      </section>
+
+      <section id="smart" class="tab-panel">
+        <h3>Rubrique Reporting Intelligent</h3>
+        <p>Suggestions IA (démo) pour aider l'équipe Claims à prioriser les actions.</p>
+        <div class="smart-cards">
+          <article>
+            <h4>Alertes anomalies</h4>
+            <p>12 dossiers détectés avec coûts atypiques. Revue prioritaire conseillée.</p>
+          </article>
+          <article>
+            <h4>Prévision charge</h4>
+            <p>Pic attendu mercredi 14h-17h. Recommandation : +2 analystes claims.</p>
+          </article>
+          <article>
+            <h4>Insights médicaments</h4>
+            <p>Hausse des rejets sur anti-coagulants: vérifier règles de remboursement.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
