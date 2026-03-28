@@ -39,6 +39,20 @@ app.use('/api', apiLimiter);
 
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
+
+function getPublicBaseUrl(req) {
+  const envUrl = process.env.PUBLIC_BASE_URL;
+  if (envUrl) return envUrl.replace(/\/$/, '');
+
+  const protoHeader = req.headers['x-forwarded-proto'];
+  const hostHeader = req.headers['x-forwarded-host'] || req.headers.host;
+  const proto = (Array.isArray(protoHeader) ? protoHeader[0] : protoHeader) || req.protocol;
+
+  if (hostHeader) return `${proto}://${hostHeader}`;
+  return `${req.protocol}://${req.get('host')}`;
+}
+
+
 function nowIso() {
   return new Date().toISOString();
 }
@@ -97,11 +111,14 @@ app.post('/api/transfers', (req, res) => {
 
   ensureTransferDirs(transferId, files.length);
 
+  const publicBaseUrl = getPublicBaseUrl(req);
+
   return res.status(201).json({
     transferId,
     expiryDate: db.prepare('SELECT expiry_date FROM transfers WHERE id = ?').get(transferId).expiry_date,
     uploadChunkUrl: `/api/transfers/${transferId}/chunks`,
     downloadPageUrl: `/download/${transferId}`,
+    publicBaseUrl,
   });
 });
 

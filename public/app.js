@@ -180,11 +180,22 @@ async function startUpload(selectedFiles) {
   const transfer = await postTransfer(files);
   state.transferId = transfer.transferId;
 
-  const shareUrl = `${location.origin}${transfer.downloadPageUrl}#${keyB64}`;
+  const baseUrl = transfer.publicBaseUrl || location.origin;
+  const shareUrl = `${baseUrl}${transfer.downloadPageUrl}#${keyB64}`;
   state.shareLink = shareUrl;
   el.shareLink.value = shareUrl;
   el.linkBox.classList.remove('hidden');
   el.qrImage.src = `/api/transfers/${transfer.transferId}/qr?url=${encodeURIComponent(shareUrl)}`;
+
+  const previousHint = el.linkBox.querySelector('.public-url-hint');
+  if (previousHint) previousHint.remove();
+
+  if (baseUrl.includes('localhost') || baseUrl.includes('127.0.0.1')) {
+    const hint = document.createElement('p');
+    hint.className = 'muted public-url-hint';
+    hint.textContent = '⚠️ Ce lien utilise localhost. Pour le partager à distance, configure PUBLIC_BASE_URL (ex: https://mon-domaine.com) ou utilise un tunnel (ngrok/cloudflared).';
+    el.linkBox.appendChild(hint);
+  }
 
   for (let fileIndex = 0; fileIndex < files.length; fileIndex += 1) {
     const file = files[fileIndex];
