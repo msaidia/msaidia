@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecureDrop — transfert chiffré</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <h1>SecureDrop</h1>
+        <button id="themeToggle" class="ghost">🌙</button>
+      </header>
+
+      <section id="uploadView" class="card">
+        <h2>Envoyez des fichiers en toute confidentialité</h2>
+        <p>Chiffrement bout-en-bout côté navigateur. Le serveur ne voit que du binaire chiffré.</p>
+
+        <label id="dropZone" class="drop-zone">
+          <input id="fileInput" type="file" multiple hidden />
+          <span>Glissez-déposez vos fichiers ici</span>
+          <small>ou cliquez pour sélectionner</small>
+        </label>
+
+        <div id="limits" class="muted"></div>
+        <div id="uploadList" class="list"></div>
+
+        <div id="linkBox" class="share-box hidden">
+          <label>Lien de partage</label>
+          <div class="row">
+            <input id="shareLink" readonly />
+            <button id="copyBtn">Copier</button>
+          </div>
+          <div class="row">
+            <img id="qrImage" alt="QR code" />
+            <button id="deleteBtn" class="danger">Supprimer maintenant</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="downloadView" class="card hidden">
+        <h2>Téléchargement sécurisé</h2>
+        <p class="muted">Les fichiers sont déchiffrés localement dans votre navigateur.</p>
+        <div id="downloadList" class="list"></div>
+      </section>
+    </main>
+
+    <template id="progressItemTpl">
+      <article class="item">
+        <div class="item-head">
+          <strong class="name"></strong>
+          <span class="percent">0%</span>
+        </div>
+        <progress max="100" value="0"></progress>
+        <small class="status muted"></small>
+      </article>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
